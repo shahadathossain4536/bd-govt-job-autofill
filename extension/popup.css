@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 300px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f8;
+  color: #1a1a1a;
+}
+
+.popup {
+  padding: 16px;
+}
+
+header h1 {
+  font-size: 16px;
+  color: #2e6a48;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  margin-bottom: 12px;
+}
+
+.status {
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: #e8f0eb;
+  color: #2e6a48;
+}
+
+.status.error {
+  background: #fdecea;
+  color: #c62828;
+}
+
+.status.ready {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status.info {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status.warning {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: #328a4e;
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #2e6a48;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: #328a4e;
+  border: 1px solid #328a4e;
+}
+
+.hint {
+  font-size: 10px;
+  color: #888;
+  line-height: 1.4;
+  margin-top: 4px;
+}

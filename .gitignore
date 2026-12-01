@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+ resource/
+Screenshot*.png
+node_modules/

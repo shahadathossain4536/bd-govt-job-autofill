@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BD Govt Job Auto Fill — Profile</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>My Application Profile</h1>
+      <p>Edit your details once. The extension fills Teletalk forms automatically.</p>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" id="saveBtn" class="btn primary">Save Profile</button>
+      <button type="button" id="resetBtn" class="btn secondary">Reset to Default</button>
+      <span id="saveStatus" class="save-status"></span>
+    </div>
+
+    <form id="profileForm">
+      <section>
+        <h2>Basic Information</h2>
+        <div class="grid">
+          <label>Name (English)<input name="name" required /></label>
+          <label>Name (বাংলা)<input name="name_bn" required /></label>
+          <label>Father's Name<input name="father" required /></label>
+          <label>পিতার নাম<input name="father_bn" required /></label>
+          <label>Mother's Name<input name="mother" required /></label>
+          <label>মাতার নাম<input name="mother_bn" required /></label>
+          <label>Date of Birth<input name="dob" type="date" required /></label>
+          <label>Gender
+            <select name="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Third Gender">Third Gender</option>
+            </select>
+          </label>
+          <label>Religion
+            <select name="religion">
+              <option value="1">Islam</option>
+              <option value="2">Hinduism</option>
+              <option value="3">Buddhism</option>
+              <option value="4">Christianity</option>
+              <option value="5">Other</option>
+            </select>
+          </label>
+          <label>National ID
+            <select name="nid" data-yesno-input="nid_no">
+              <option value="">Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </label>
+          <label class="yesno-detail" data-yesno-for="nid">NID Number
+            <input name="nid_no" />
+          </label>
+          <label>Birth Registration
+            <select name="breg" data-yesno-input="breg_no">
+              <option value="">Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </label>
+          <label class="yesno-detail" data-yesno-for="breg">Birth Registration Number
+            <input name="breg_no" />
+          </label>
+          <label>Passport ID
+            <select name="passport" data-yesno-input="passport_no">
+              <option value="">Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </label>
+          <label class="yesno-detail" data-yesno-for="passport">Passport Number
+            <input name="passport_no" />
+          </label>
+          <label>Marital Status
+            <select name="marital_status">
+              <option value="Single">Single</option>
+              <option value="Married">Married</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Spouse Name<input name="spouse_name" /></label>
+          <label>Mobile<input name="mobile" maxlength="11" required /></label>
+          <label>Confirm Mobile<input name="confirm_mobile" maxlength="11" required /></label>
+          <label>Email<input name="email" type="email" required /></label>
+          <label>Quota (8=Not Applicable)
+            <select name="quota">
+              <option value="2">Child of Freedom Fighter</option>
+              <option value="3">Child of War Heroine</option>
+              <option value="4">Physically Challenged</option>
+              <option value="6">Ethnic Minority</option>
+              <option value="7">Third Gender</option>
+              <option value="8">Not Applicable</option>
+            </select>
+          </label>
+          <label>Quota Details<input name="quota_details" /></label>
+          <label>Departmental Status (5=Not Applicable)
+            <select name="dep_status">
+              <option value="1">Govt. Employee</option>
+              <option value="2">Semi Govt. Employee</option>
+              <option value="3">Autonomous</option>
+              <option value="4">Departmental Candidate</option>
+              <option value="5">Not Applicable</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Present Address</h2>
+        <div class="grid">
+          <label>Care Of<input name="present_careof" required /></label>
+          <label class="full">Village / Road / House<textarea name="present_village" rows="2" required></textarea></label>
+          <label>District<select name="present_district" data-options="districts"></select></label>
+          <label>Upazila / P.S.<select name="present_upazila" data-upazila-for="present_district"></select></label>
+          <label>Post Office<input name="present_post" required /></label>
+          <label>Post Code<input name="present_postcode" required /></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Permanent Address</h2>
+        <label class="checkbox section-check">
+          <input name="same_as_present" type="checkbox" id="sameAsPresentCheck" />
+          Same as Present Address
+        </label>
+        <div id="permanentFields" class="grid">
+          <label>Care Of<input name="permanent_careof" /></label>
+          <label class="full">Village / Road / House<textarea name="permanent_village" rows="2"></textarea></label>
+          <label>District<select name="permanent_district" data-options="districts"></select></label>
+          <label>Upazila / P.S.<select name="permanent_upazila" data-upazila-for="permanent_district"></select></label>
+          <label>Post Office<input name="permanent_post" /></label>
+          <label>Post Code<input name="permanent_postcode" /></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>SSC / Equivalent Level</h2>
+        <div class="grid">
+          <label>Examination<select name="ssc_exam" data-options="ssc_exam"></select></label>
+          <label>Roll No<input name="ssc_roll" /></label>
+          <label>Group / Subject
+            <select name="ssc_group" data-options="ssc_group" data-other-input="ssc_group_other" data-other-value="99"></select>
+          </label>
+          <label class="other-field" data-other-for="ssc_group">Other (Group / Subject)
+            <input name="ssc_group_other" placeholder="Enter group / subject" />
+          </label>
+          <label>Board
+            <select name="ssc_board" data-options="ssc_board" data-other-input="ssc_board_other" data-other-value="99"></select>
+          </label>
+          <label class="other-field" data-other-for="ssc_board">Other (Board)
+            <input name="ssc_board_other" placeholder="Enter board name" />
+          </label>
+          <label>Result
+            <select name="ssc_result_type" data-options="ssc_result_type" data-gpa-input="ssc_result"></select>
+            <span class="gpa-field" data-gpa-for="ssc_result_type">
+              <span class="gpa-label">CGPA Value</span>
+              <input name="ssc_result" type="number" step="0.01" min="1" max="5" placeholder="e.g. 4.83" />
+            </span>
+          </label>
+          <label>Passing Year<select name="ssc_year" data-options="ssc_year"></select></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>HSC / Equivalent Level</h2>
+        <div class="grid">
+          <label>Examination<select name="hsc_exam" data-options="hsc_exam"></select></label>
+          <label>Roll No<input name="hsc_roll" /></label>
+          <label>Group / Subject
+            <select name="hsc_group" data-options="hsc_group" data-other-input="hsc_group_other" data-other-value="99"></select>
+          </label>
+          <label class="other-field" data-other-for="hsc_group">Other (Group / Subject)
+            <input name="hsc_group_other" placeholder="Enter group / subject" />
+          </label>
+          <label>Board
+            <select name="hsc_board" data-options="hsc_board" data-other-input="hsc_board_other" data-other-value="99"></select>
+          </label>
+          <label class="other-field" data-other-for="hsc_board">Other (Board)
+            <input name="hsc_board_other" placeholder="Enter board name" />
+          </label>
+          <label>Result
+            <select name="hsc_result_type" data-options="hsc_result_type" data-gpa-input="hsc_result"></select>
+            <span class="gpa-field" data-gpa-for="hsc_result_type">
+              <span class="gpa-label">CGPA Value</span>
+              <input name="hsc_result" type="number" step="0.01" min="1" max="5" placeholder="e.g. 4.50" />
+            </span>
+          </label>
+          <label>Passing Year<select name="hsc_year" data-options="hsc_year"></select></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Graduation / Equivalent Level</h2>
+        <label class="checkbox section-check">
+          <input name="if_applicable_gra" type="checkbox" id="graApplicableCheck" />
+          If Applicable
+        </label>
+        <div id="graduationFields" class="grid">
+          <label>Examination<select name="gra_exam" data-options="gra_exam"></select></label>
+          <label>University / Institute
+            <select name="gra_institute" data-options="gra_institute" data-other-input="gra_institute_other" data-other-value="999"></select>
+          </label>
+          <label class="other-field" data-other-for="gra_institute">Other (University / Institute)
+            <input name="gra_institute_other" placeholder="Enter university / institute" />
+          </label>
+          <label>Subject / Degree
+            <select name="gra_subject" data-options="gra_subject" data-other-input="gra_subject_other" data-other-value="999"></select>
+          </label>
+          <label class="other-field" data-other-for="gra_subject">Other (Subject / Degree)
+            <input name="gra_subject_other" placeholder="Enter subject / degree" />
+          </label>
+          <label>Passing Year<select name="gra_year" data-options="gra_year"></select></label>
+          <label>Result
+            <select name="gra_result_type" data-options="gra_result_type" data-gpa-input="gra_result"></select>
+            <span class="gpa-field" data-gpa-for="gra_result_type">
+              <span class="gpa-label">CGPA Value</span>
+              <input name="gra_result" type="number" step="0.01" min="1" max="5" placeholder="e.g. 2.49" />
+            </span>
+          </label>
+          <label>Course Duration<select name="gra_duration" data-options="gra_duration"></select></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Masters / Equivalent Level</h2>
+        <label class="checkbox section-check">
+          <input name="if_applicable_mas" type="checkbox" id="masApplicableCheck" />
+          If Applicable
+        </label>
+        <div id="mastersFields" class="grid">
+          <label>Examination<select name="mas_exam" data-options="mas_exam"></select></label>
+          <label>University / Institute
+            <select name="mas_institute" data-options="mas_institute" data-other-input="mas_institute_other" data-other-value="999"></select>
+          </label>
+          <label class="other-field" data-other-for="mas_institute">Other (University / Institute)
+            <input name="mas_institute_other" placeholder="Enter university / institute" />
+          </label>
+          <label>Subject / Degree
+            <select name="mas_subject" data-options="mas_subject" data-other-input="mas_subject_other" data-other-value="999"></select>
+          </label>
+          <label class="other-field" data-other-for="mas_subject">Other (Subject / Degree)
+            <input name="mas_subject_other" placeholder="Enter subject / degree" />
+          </label>
+          <label>Passing Year<select name="mas_year" data-options="mas_year"></select></label>
+          <label>Result
+            <select name="mas_result_type" data-options="mas_result_type" data-gpa-input="mas_result"></select>
+            <span class="gpa-field" data-gpa-for="mas_result_type">
+              <span class="gpa-label">CGPA Value</span>
+              <input name="mas_result" type="number" step="0.01" min="1" max="5" placeholder="e.g. 3.50" />
+            </span>
+          </label>
+          <label>Course Duration<select name="mas_duration" data-options="mas_duration"></select></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Job Experiences</h2>
+        <p class="section-hint">Order matters: Job #1 fills first on the form. Use ↑ ↓ to change serial order. Job start year must be ≥ Graduation passing year.</p>
+        <label class="checkbox section-check">
+          <input name="if_applicable_exp" type="checkbox" id="expApplicableCheck" />
+          If Applicable
+        </label>
+        <div id="jobsContainer"></div>
+        <button type="button" id="addJobBtn" class="btn secondary add-job-btn">+ Add Job Experience</button>
+      </section>
+
+      <section>
+        <h2>Other Qualifications / Experiences</h2>
+        <p class="section-hint">
+          Some posts require computer proficiency, typing speed (Bangla &amp; English 20+ wpm), or other qualifications.
+        </p>
+        <label class="checkbox section-check">
+          <input name="auto_fill_other_exp" type="checkbox" id="otherExpApplicableCheck" />
+          Auto-fill Other Qualifications / Experiences
+        </label>
+        <div id="otherExpFields" class="grid">
+          <label>Computer Operation Efficiency
+            <select name="other_exp_computer">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label>Typing Speed (20+ wpm Bangla &amp; English)
+            <select name="other_exp_typing">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label>Default Answer for Other Questions
+            <select name="other_exp_default">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Photo &amp; Signature (preview.php)</h2>
+        <p class="section-hint">
+          Used on the Upload Photo/Signature page. Photo: 300×300 JPG, 4–100 KB.
+          Signature: 300×80 JPG, 3–60 KB. Stored locally on this device.
+        </p>
+        <div class="media-grid">
+          <div class="media-card">
+            <strong>Photo</strong>
+            <img id="photoPreview" class="media-preview photo" alt="Photo preview" />
+            <input type="file" id="photoFile" accept=".jpg,.jpeg,image/jpeg" />
+            <div id="photoMeta" class="media-meta">No photo saved</div>
+            <button type="button" id="clearPhotoBtn" class="btn secondary media-clear">Clear Photo</button>
+          </div>
+          <div class="media-card">
+            <strong>Signature</strong>
+            <img id="signaturePreview" class="media-preview signature" alt="Signature preview" />
+            <input type="file" id="signatureFile" accept=".jpg,.jpeg,image/jpeg" />
+            <div id="signatureMeta" class="media-meta">No signature saved</div>
+            <button type="button" id="clearSignatureBtn" class="btn secondary media-clear">Clear Signature</button>
+          </div>
+        </div>
+        <div id="mediaStatus" class="media-status"></div>
+      </section>
+
+      <section>
+        <h2>Fill Settings</h2>
+        <div class="grid">
+          <label class="checkbox full">
+            <input name="useTypingSimulation" type="checkbox" checked />
+            Simulate typing (bypasses paste block on mobile &amp; textarea fields)
+          </label>
+          <label>Typing delay per character (ms)<input name="typingDelayMs" type="number" min="0" max="100" /></label>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <template id="jobTemplate">
+    <div class="job-card" data-job-index="">
+      <div class="job-card-header">
+        <strong class="job-title">Job #1</strong>
+        <div class="job-card-actions">
+          <button type="button" class="btn-move-job" data-dir="up" title="Move up">↑</button>
+          <button type="button" class="btn-move-job" data-dir="down" title="Move down">↓</button>
+          <button type="button" class="btn-remove-job" title="Remove">×</button>
+        </div>
+      </div>
+      <div class="grid">
+        <label>Employed on
+          <select data-field="employment_type" data-options="employment_type"></select>
+        </label>
+        <label>Designation
+          <input data-field="designation" />
+        </label>
+        <label>Organization
+          <input data-field="organization" />
+        </label>
+        <label>Office Address
+          <input data-field="office_address" />
+        </label>
+        <label>Start Date
+          <input data-field="job_start_date" type="date" />
+        </label>
+        <label>End Date
+          <input data-field="job_end_date" type="date" />
+        </label>
+        <label class="checkbox">
+          <input data-field="currently_working" type="checkbox" />
+          Currently Working
+        </label>
+        <label class="full">Job Description
+          <textarea data-field="job_description" rows="3"></textarea>
+        </label>
+      </div>
+    </div>
+  </template>
+
+  <script src="default-profile.js"></script>
+  <script src="form-options.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

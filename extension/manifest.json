@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "BD Govt Job Auto Fill",
+  "version": "1.4.0",
+  "description": "Auto-fill Teletalk & BPSC government job application forms (DYD, CAG, BPSC Form-5A and similar portals). Edit your profile once, fill the form with one click. Supports preview.php photo & signature upload.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.teletalk.com.bd/*",
+    "http://*.teletalk.com.bd/*",
+    "https://teletalk.com.bd/*",
+    "http://teletalk.com.bd/*",
+    "https://*.bpsc.gov.bd/*",
+    "http://*.bpsc.gov.bd/*",
+    "file:///*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BD Govt Job Auto Fill",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.teletalk.com.bd/*",
+        "http://*.teletalk.com.bd/*",
+        "https://teletalk.com.bd/*",
+        "http://teletalk.com.bd/*",
+        "https://*.bpsc.gov.bd/*",
+        "http://*.bpsc.gov.bd/*",
+        "file:///*"
+      ],
+      "all_frames": true,
+      "js": ["form-options.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

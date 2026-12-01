@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BD Govt Job Auto Fill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header>
+      <h1>BD Job Auto Fill</h1>
+    </header>
+
+    <div id="status" class="status">Checking page…</div>
+
+    <button id="fillBtn" class="btn primary" disabled>Fill Application Form</button>
+    <button id="fillPreviewBtn" class="btn primary" disabled hidden>Fill Photo &amp; Signature</button>
+    <button id="optionsBtn" class="btn secondary">Edit My Profile</button>
+
+    <p class="hint">
+      Captcha &amp; final submit stay manual. Save photo/signature in Options first for preview.php.
+    </p>
+  </div>
+  <script src="default-profile.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
