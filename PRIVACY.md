@@ -26,3 +26,4 @@ You can view, edit, or delete your saved data at any time from the extension's *
 ## 5. Contact
 If you have any questions about this privacy policy, please open an issue on the GitHub repository:
 https://github.com/shahadathossain4536/bd-govt-job-autofill
+
