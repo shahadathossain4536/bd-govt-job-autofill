@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BD Govt Job Auto Fill",
   "version": "1.4.0",
-  "description": "Auto-fill Teletalk & BPSC government job application forms (DYD, CAG, BPSC Form-5A and similar portals). Edit your profile once, fill the form with one click. Supports preview.php photo & signature upload.",
+  "description": "Auto-fill Bangladesh govt job application forms (Teletalk & BPSC) with your saved profile, photo, and signature in one click.",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": [
     "https://*.teletalk.com.bd/*",
